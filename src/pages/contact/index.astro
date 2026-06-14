@@ -38,10 +38,10 @@ const jsonLd = [
     <div class="contact-bg" aria-hidden="true">
       <img
         class="contact-bg__media"
-        src={root + 'images/atmos/quote-webdesk.jpg'}
+        src={root + 'images/atmos/contact-bg.jpg'}
         alt=""
-        width="2100"
-        height="900"
+        width="960"
+        height="960"
         fetchpriority="high"
       />
       <video
@@ -50,8 +50,8 @@ const jsonLd = [
         loop
         playsinline
         preload="none"
-        poster={root + 'images/atmos/quote-webdesk.jpg'}
-        data-src={root + 'images/atmos/quote-webdesk.mp4'}
+        poster={root + 'images/atmos/contact-bg.jpg'}
+        data-src={root + 'images/atmos/contact-bg.mp4'}
       ></video>
       <div class="contact-bg__scrim"></div>
     </div>
@@ -141,7 +141,7 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: right center;
+    object-position: center;
   }
 
   .contact-bg__video { opacity: 0; transition: opacity 1.1s var(--ease-out); }
@@ -151,23 +151,21 @@ const jsonLd = [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg,
-        color-mix(in srgb, var(--ink) 90%, transparent) 0%,
-        color-mix(in srgb, var(--ink) 80%, transparent) 40%,
-        color-mix(in srgb, var(--ink) 60%, transparent) 72%,
-        color-mix(in srgb, var(--ink) 48%, transparent) 100%),
-      linear-gradient(0deg, var(--ink) 0%, transparent 32%),
-      linear-gradient(180deg, var(--ink) 0%, transparent 16%);
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--ink) 80%, transparent) 0%,
+        color-mix(in srgb, var(--ink) 56%, transparent) 44%,
+        color-mix(in srgb, var(--ink) 66%, transparent) 100%),
+      linear-gradient(0deg, var(--ink) 0%, transparent 26%),
+      linear-gradient(180deg, var(--ink) 0%, transparent 14%);
   }
 
   @media (max-width: 640px) {
-    .contact-bg__media { object-position: 78% center; }
     .contact-bg__scrim {
       background:
         linear-gradient(180deg,
-          color-mix(in srgb, var(--ink) 93%, transparent),
-          color-mix(in srgb, var(--ink) 80%, transparent)),
-        linear-gradient(0deg, var(--ink) 0%, transparent 30%);
+          color-mix(in srgb, var(--ink) 86%, transparent),
+          color-mix(in srgb, var(--ink) 64%, transparent)),
+        linear-gradient(0deg, var(--ink) 0%, transparent 28%);
     }
   }
 
