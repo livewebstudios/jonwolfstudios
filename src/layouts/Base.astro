@@ -438,7 +438,7 @@ const pianoKeys = [60, 72].flatMap((base) =>
           },
           { rootMargin: '200px 0px' }
         );
-        document.querySelectorAll<HTMLVideoElement>('.quote-card__video').forEach((v) => qio.observe(v));
+        document.querySelectorAll<HTMLVideoElement>('.quote-card__video, .contact-bg__video').forEach((v) => qio.observe(v));
       }
     </script>
   </body>

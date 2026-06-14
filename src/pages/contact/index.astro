@@ -3,9 +3,6 @@ import Base from '../../layouts/Base.astro';
 import { relRoot } from '../../lib/paths';
 
 const root = relRoot(Astro.url.pathname);
-// Enough seamless tiles to cover two viewports wide on any screen — one shared,
-// cached image. The pan loops by exactly one tile, so the restart is invisible.
-const FLOW_TILES = 8;
 
 const jsonLd = [
   {
@@ -37,25 +34,28 @@ const jsonLd = [
   world="music"
   jsonLd={jsonLd}
 >
-  <article data-world="music">
+  <article class="contact" data-world="music">
+    <div class="contact-bg" aria-hidden="true">
+      <img
+        class="contact-bg__media"
+        src={root + 'images/atmos/quote-webdesk.jpg'}
+        alt=""
+        width="2100"
+        height="900"
+        fetchpriority="high"
+      />
+      <video
+        class="contact-bg__media contact-bg__video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={root + 'images/atmos/quote-webdesk.jpg'}
+        data-src={root + 'images/atmos/quote-webdesk.mp4'}
+      ></video>
+      <div class="contact-bg__scrim"></div>
+    </div>
     <section class="section page-head">
-      <div class="flow" aria-hidden="true">
-        <div class="flow__track">
-          {
-            Array.from({ length: FLOW_TILES }).map(() => (
-              <img
-                class="flow__tile"
-                src={root + 'images/atmos/contact-flow.jpg'}
-                alt=""
-                width="1156"
-                height="768"
-                decoding="async"
-              />
-            ))
-          }
-        </div>
-        <div class="flow__scrim"></div>
-      </div>
       <div class="container">
         <p class="kicker reveal">ONE INBOX</p>
         <h1 class="reveal">Let's talk.</h1>
@@ -119,64 +119,70 @@ const jsonLd = [
 </Base>
 
 <style>
-  .page-head {
+  /* The whole contact page sits over a "Jon at his desk" video — the place a
+     message actually lands. Static poster carries reduced-motion / save-data /
+     no-JS; the scrim keeps the headline and form AA-readable over it. */
+  .contact {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: clamp(5rem, 12vh, 8rem) var(--space-block);
-    background: var(--ink);
   }
 
-  /* Flowing-light backdrop — the automation card, reborn as a slow rightward pan.
-     The tile is horizontally seamless, so the loop has no seam and no stutter. */
-  .flow {
+  .contact-bg {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
   }
 
-  .flow__track {
+  .contact-bg__media {
     position: absolute;
     inset: 0;
-    display: flex;
-    width: max-content;
+    width: 100%;
     height: 100%;
-    will-change: transform;
-    /* drift right by exactly one tile (1 / FLOW_TILES = 12.5%), then repeat —
-       endpoints are identical tiles, so the wrap is invisible */
-    animation: flow-pan 44s linear infinite;
-  }
-
-  .flow__tile {
-    height: 100%;
-    width: auto;
-    display: block;
     object-fit: cover;
-    user-select: none;
-    -webkit-user-drag: none;
+    object-position: right center;
   }
 
-  @keyframes flow-pan {
-    from { transform: translateX(-12.5%); }
-    to { transform: translateX(0); }
-  }
+  .contact-bg__video { opacity: 0; transition: opacity 1.1s var(--ease-out); }
+  .contact-bg__video.is-playing { opacity: 1; }
 
-  /* Keep the left-aligned headline crisp; let the flow breathe on the right. */
-  .flow__scrim {
+  .contact-bg__scrim {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, var(--ink) 6%, color-mix(in srgb, var(--ink) 55%, transparent) 48%, transparent 82%),
-      linear-gradient(0deg, var(--ink) 2%, transparent 38%),
-      radial-gradient(ellipse 70% 90% at 80% -20%, color-mix(in srgb, var(--tungsten) 8%, transparent), transparent 60%);
+      linear-gradient(90deg,
+        color-mix(in srgb, var(--ink) 90%, transparent) 0%,
+        color-mix(in srgb, var(--ink) 80%, transparent) 40%,
+        color-mix(in srgb, var(--ink) 60%, transparent) 72%,
+        color-mix(in srgb, var(--ink) 48%, transparent) 100%),
+      linear-gradient(0deg, var(--ink) 0%, transparent 32%),
+      linear-gradient(180deg, var(--ink) 0%, transparent 16%);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .flow__track { animation: none; transform: translateX(-12.5%); }
+  @media (max-width: 640px) {
+    .contact-bg__media { object-position: 78% center; }
+    .contact-bg__scrim {
+      background:
+        linear-gradient(180deg,
+          color-mix(in srgb, var(--ink) 93%, transparent),
+          color-mix(in srgb, var(--ink) 80%, transparent)),
+        linear-gradient(0deg, var(--ink) 0%, transparent 30%);
+    }
   }
 
-  .contact-zone { border-top: 1px solid var(--scrim); }
+  .page-head {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(5rem, 12vh, 8rem) var(--space-block);
+    background: transparent;
+  }
+
+  .contact-zone {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--scrim);
+  }
 
   .contact-zone__grid {
     display: grid;
@@ -195,12 +201,20 @@ const jsonLd = [
     display: grid;
     gap: 1.5rem;
     max-width: 36rem;
+    background: color-mix(in srgb, var(--ink) 74%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--scrim);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
   }
 
   .contact-form .btn { justify-self: start; }
 
   .contact-aside {
-    background: var(--stage);
+    background: color-mix(in srgb, var(--ink) 64%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--scrim);
     border-radius: var(--radius);
     padding: clamp(1.5rem, 3vw, 2.25rem);
