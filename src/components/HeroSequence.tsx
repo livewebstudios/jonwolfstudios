@@ -109,8 +109,8 @@ export default function HeroSequence({ root }: Props) {
       </h1>
 
       <motion.p className="lede hero__lede" initial={false} animate={lineAnim(2)}>
-        Performing keyboardist &amp; guitarist with The British Invasion Years. Owner of Live Web
-        Studios since 2004. Now building AI workflows for businesses that want in.
+        Keys and guitar with The British Invasion Years. Owner of Live Web Studios since 2004. Now
+        he's building AI into the businesses that want in.
       </motion.p>
 
       <motion.div className="hero__ctas" initial={false} animate={lineAnim(3)}>

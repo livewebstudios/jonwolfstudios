@@ -5,8 +5,8 @@
       "slug": "why-this-site-exists",
       "date": "2026-06-10",
       "tag": "web",
-      "excerpt": "Two careers, one domain. A short note on why a working musician who builds websites finally built his own.",
-      "body": "For over twenty years, Jon Wolf has built websites for other people through [Live Web Studios](https://livewebstudios.com). In that same stretch he's been on stage constantly, playing keys and guitar with [The British Invasion Years](https://britishinvasionyears.com) and beyond.\n\nThose two lives mostly stayed in separate folders. This site is where they finally share a directory.\n\n## What lives here\n\nOver time, this is where the two worlds get written down:\n\n- **Gear and the live rig** — running Apple MainStage on an M4 Pro MacBook, plus the Korg Kronos and Nord Electro 5 for regional dates.\n- **The web side** — notes from two decades of building, hosting, and ranking sites.\n- **AI for real work** — what's actually paying off as Jon builds AI workflows into everyday business processes.\n\n## Built the way it's sold\n\nThe site itself runs on Astro, deploys on Netlify, lives in version control on GitHub, and was built with Claude in the loop — the same stack Jon would recommend to a client. Practice what you sell.\n\nIf any of that overlaps with your world — a show, a website, an AI question — [reach out](/contact/).",
+      "excerpt": "Two careers, one domain. A short note on why a working musician who builds websites for everyone else finally built his own.",
+      "body": "For more than twenty years, Jon Wolf has built websites for other people through [Live Web Studios](https://livewebstudios.com). That whole time, he's also been on a stage — keys and guitar with [The British Invasion Years](https://britishinvasionyears.com) and plenty beyond it.\n\nTwo lives, two separate folders. This is where they finally share a directory.\n\n## What lives here\n\nOver time, this is where both worlds get written down:\n\n- **Gear and the live rig** — Apple MainStage on an M4 Pro MacBook, plus the Korg Kronos and Nord Electro 5 for regional dates.\n- **The web side** — notes from two decades of building, hosting, and ranking sites.\n- **AI for real work** — what's actually paying off as Jon wires AI into everyday business.\n\n## Built the way it's sold\n\nThis site runs on Astro, deploys on Netlify, lives on GitHub, and was built with Claude in the loop — the same stack Jon would put a client on. Practice what you sell.\n\nIf any of that overlaps with your world — a show, a website, an AI question — [reach out](/contact/).",
       "image": "images/notes/why-this-site-exists.jpg",
       "imageAlt": "A musician's desk at night with a piano keyboard beside a laptop, amber lamp and blue screen glow mixing"
     },
@@ -91,7 +91,7 @@
       "imageAlt": "A printed setlist taped to a dark stage floor beside guitar pedals under a single spotlight"
     },
     {
-      "title": "What twenty years of redesigns taught me about websites that last",
+      "title": "What twenty years of redesigns teach you about websites that last",
       "slug": "websites-that-last",
       "date": "2026-03-18",
       "tag": "web",

@@ -750,6 +750,24 @@ a:hover {
   object-position: right center;
 }
 
+/* Living-portrait layer: the cartoon Jon gently moves (plays, strums, types).
+   Sits above the still poster image, below the scrim (::before) — so the words
+   stay AA-readable whether the video plays or not. Lazy-loaded; reduced-motion
+   and save-data visitors keep the static image. */
+.quote-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out);
+}
+
+.quote-card__video.is-playing { opacity: 1; }
+
 .quote-card::before {
   content: '';
   position: absolute;
@@ -804,7 +822,8 @@ a:hover {
 
 @media (max-width: 640px) {
   /* keep the character visible at the right edge; words get a heavier scrim */
-  .quote-card__bg { object-position: 82% center; }
+  .quote-card__bg,
+  .quote-card__video { object-position: 82% center; }
 
   .quote-card::before {
     background: linear-gradient(
