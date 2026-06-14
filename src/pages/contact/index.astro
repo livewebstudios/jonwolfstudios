@@ -209,6 +209,21 @@ const jsonLd = [
 
   .contact-form .btn { justify-self: start; }
 
+  /* Lighter fields with a theme-blue edge to match the network backdrop */
+  .contact-form .field input,
+  .contact-form .field select,
+  .contact-form .field textarea {
+    background: color-mix(in srgb, var(--bone) 12%, var(--stage));
+    border-color: var(--signal);
+  }
+
+  .contact-form .field input:focus,
+  .contact-form .field select:focus,
+  .contact-form .field textarea:focus {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--signal) 30%, transparent);
+  }
+
   .contact-aside {
     background: color-mix(in srgb, var(--ink) 64%, transparent);
     backdrop-filter: blur(12px);
